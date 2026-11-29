@@ -1,5 +1,6 @@
 --  A block device backed by one file on a desktop file system.
---  Sync uses fsync on Linux and _commit on Windows. After an I/O error,
+--  Sync uses fsync on Linux, _commit on Windows, and
+--  fcntl (F_FULLFSYNC) on macOS. After an I/O error,
 --  the device refuses I/O until closed and reopened. Reopening alone
 --  does not establish safe recovery after a Linux writeback error.
 

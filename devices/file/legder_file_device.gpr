@@ -1,8 +1,8 @@
 with "legder";
 with "config/legder_file_device_config.gpr";
 
---  LEGDER_OS selects the platform body: -XLEGDER_OS=linux, or
---  -XLEGDER_OS=windows. Any other value selects a body that fails to
+--  LEGDER_OS selects the platform body: -XLEGDER_OS=linux,
+--  -XLEGDER_OS=windows, or -XLEGDER_OS=macos (darwin is accepted too). Any other value selects a body that fails to
 --  compile, so an unsupported target cannot build here.
 
 library project Legder_File_Device is
@@ -24,6 +24,8 @@ library project Legder_File_Device is
          for Source_Dirs use ("src", "src/linux");
       when "windows" =>
          for Source_Dirs use ("src", "src/windows");
+      when "darwin" | "macos" =>
+         for Source_Dirs use ("src", "src/macos");
       when others =>
          for Source_Dirs use ("src", "src/unsupported");
    end case;

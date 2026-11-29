@@ -32,14 +32,14 @@ blocks. `Blocks` includes the header and is independent of live capacity.
 | Fault model (top-level README) | How |
 |---|---|
 | logical block addressing | block `I` lives at byte `I * Block_Size` |
-| writes before the last Sync are durable | `fsync` (Linux), `_commit` (Windows) |
+| writes before the last Sync are durable | `fsync` (Linux), `_commit` (Windows), `fcntl (F_FULLFSYNC)` (macOS) |
 | writes after it may vanish | nothing relies on them |
 
 Plus:
 
 - **New files are erased flash.** Created at full size, filled with
-  `FF` and synced before `Open` returns `Ok`. Linux also syncs the
-  containing directory.
+  `FF` and synced before `Open` returns `Ok`. Linux and macOS also
+  sync the containing directory.
 - **Short files recover.** A file cut off mid-creation is extended with
   `FF` after header validation; a partial record remains torn.
 - **It never scribbles on files that are not stores.** If block 0 is
