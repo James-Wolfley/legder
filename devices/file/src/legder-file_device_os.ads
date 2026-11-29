@@ -2,9 +2,9 @@
 --  reaches stable storage, a non-blocking exclusive lock, a directory
 --  flush, and positional transfers.
 --
---  Only Linux and Windows bodies exist. legder_file_device.gpr selects
---  src/linux or src/windows from LEGDER_OS; any other value selects a
---  body that fails to compile.
+--  Linux, Windows and macOS bodies exist. legder_file_device.gpr selects
+--  src/linux, src/windows or src/macos from LEGDER_OS; any other value
+--  selects a body that fails to compile.
 
 with GNAT.OS_Lib;
 with System;
